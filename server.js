@@ -50,6 +50,13 @@ app.use('/api/progress', progressRoutes);
 app.use(errorHandler);
 //404 handlers
 
+app.get("/", (req, res) => {
+    res.status(200).json({
+        success: true,
+        message: "Backend API is running successfully 🚀"
+    });
+});
+
 app.use((req, res) => {
     res.status(404).json({
         success: false,
